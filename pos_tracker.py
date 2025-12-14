@@ -6,7 +6,7 @@ import os
 
 FILE_PATH = "mr_ufal-ud-train.conllu"
 
-MODEL_NAME = "distilbert-base-multilingual-cased"
+MODEL_NAME = "xlm-roberta-base"
 
 TAG_TO_ID = {
     "ADJ":0, "ADP":1, "ADV":2, "AUX":3,
@@ -152,7 +152,7 @@ def train_engine():
 
     train_loader = DataLoader(my_dataset , batch_size = 4, shuffle=True)
 
-    optimizer = AdamW(model.parameters(), lr=5e-5)
+    optimizer = AdamW(model.parameters(), lr=2e-5)
 
     if torch.backends.mps.is_available():
         device = torch.device("mps")
